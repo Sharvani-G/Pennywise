@@ -269,42 +269,74 @@ const showToast = (message, variant = 'info') => {
 /* ==========================================================================
    VALIDATION & CRUD
    ========================================================================== */
-const clearFormErrors = () => {
-  dom.descriptionError.textContent = '';
-  dom.amountError.textContent = '';
-  dom.dateError.textContent = '';
-  dom.categoryError.textContent = '';
+const setFieldError = (inputEl, errorEl, message) => {
+  errorEl.textContent = message;
+  inputEl.classList.add('is-invalid');
+  inputEl.setAttribute('aria-invalid', 'true');
 };
 
-const validateTransaction = ({ description, amountRaw, date, category }) => {
+const clearFormErrors = () => {
+  [
+    [dom.descriptionInput, dom.descriptionError],
+    [dom.amountInput, dom.amountError],
+    [dom.dateInput, dom.dateError],
+    [dom.categoryInput, dom.categoryError],
+  ].forEach(([inputEl, errorEl]) => {
+    errorEl.textContent = '';
+    inputEl.classList.remove('is-invalid');
+    inputEl.removeAttribute('aria-invalid');
+  });
+};
+
+const validateTransaction = ({ description, amountRaw, date, category, type }) => {
   clearFormErrors();
   let isValid = true;
 
   const trimmedDesc = description.trim();
   if (!trimmedDesc) {
-    dom.descriptionError.textContent = 'Please enter a valid description.';
+    setFieldError(dom.descriptionInput, dom.descriptionError, 'Description is required.');
+    isValid = false;
+  } else if (trimmedDesc.length < 2) {
+    setFieldError(dom.descriptionInput, dom.descriptionError, 'Description must be at least 2 characters.');
+    isValid = false;
+  } else if (trimmedDesc.length > 120) {
+    setFieldError(dom.descriptionInput, dom.descriptionError, 'Description cannot exceed 120 characters.');
     isValid = false;
   }
 
-  const parsedAmount = Number(amountRaw);
-  if (!amountRaw || Number.isNaN(parsedAmount) || parsedAmount <= 0) {
-    dom.amountError.textContent = 'Enter a positive amount greater than 0.';
+  const trimmedAmount = String(amountRaw).trim();
+  const parsedAmount = Number(trimmedAmount);
+  if (!trimmedAmount || Number.isNaN(parsedAmount)) {
+    setFieldError(dom.amountInput, dom.amountError, 'Please enter a valid numeric amount.');
+    isValid = false;
+  } else if (parsedAmount <= 0) {
+    setFieldError(dom.amountInput, dom.amountError, 'Amount must be greater than 0.');
+    isValid = false;
+  } else if (parsedAmount > 100000000) {
+    setFieldError(dom.amountInput, dom.amountError, 'Amount cannot exceed ₹10,00,00,000.');
+    isValid = false;
+  } else if (!/^\d+(\.\d{1,2})?$/.test(trimmedAmount)) {
+    setFieldError(dom.amountInput, dom.amountError, 'Use up to 2 decimal places only.');
     isValid = false;
   }
 
   if (!date) {
-    dom.dateError.textContent = 'Please select a valid date.';
+    setFieldError(dom.dateInput, dom.dateError, 'Please select a valid date.');
+    isValid = false;
+  } else if (date < '2000-01-01' || date > '2099-12-31') {
+    setFieldError(dom.dateInput, dom.dateError, 'Date must be between 2000-01-01 and 2099-12-31.');
     isValid = false;
   } else {
     const dateObj = new Date(date);
     if (Number.isNaN(dateObj.getTime())) {
-      dom.dateError.textContent = 'The entered date is invalid.';
+      setFieldError(dom.dateInput, dom.dateError, 'The entered date is invalid.');
       isValid = false;
     }
   }
 
-  if (!category) {
-    dom.categoryError.textContent = 'Please select a category.';
+  const validCats = CATEGORIES[type] || [];
+  if (!category || !validCats.includes(category)) {
+    setFieldError(dom.categoryInput, dom.categoryError, 'Please select a valid category.');
     isValid = false;
   }
 
@@ -843,6 +875,13 @@ const bindEventListeners = () => {
     radio.addEventListener('change', (e) => {
       populateFormCategories(e.target.value);
     });
+  });
+
+  // Prevent invalid numeric characters in amount input
+  dom.amountInput.addEventListener('keydown', (e) => {
+    if (['e', 'E', '+', '-'].includes(e.key)) {
+      e.preventDefault();
+    }
   });
 
   // Form submission

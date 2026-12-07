@@ -749,6 +749,11 @@ button, input, select {
   outline: none;
 }
 
+.form-input.is-invalid, .form-select.is-invalid {
+  border-color: var(--expense);
+  background-color: var(--expense-bg);
+}
+
 .transactions-panel {
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
