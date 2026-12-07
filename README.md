@@ -45,15 +45,29 @@ Managing personal finances across spreadsheets or paper notes is error-prone and
 
 ```text
 guvi-1/
-├── index.html      # Semantic HTML5 application structure
-├── style.css       # Warm-neutral design system, dark mode & responsive styles
-├── script.js       # Modular ES6+ state, CRUD, analytics, CSV & localStorage logic
-├── favicon.svg     # Custom Pennywise vector favicon
-├── .gitignore      # Git ignore rules
-└── README.md       # Project documentation
+├── index.html          # Semantic HTML5 application structure
+├── style.css           # Warm-neutral design system, dark mode & responsive styles
+├── script.js           # Modular ES6+ state, CRUD, analytics, CSV & localStorage logic
+├── favicon.svg         # Custom Pennywise vector favicon
+├── .nojekyll            # Ensures GitHub Pages serves static files directly
+├── .gitignore          # Git ignore rules
+├── assets/
+│   └── screenshots/    # Application screenshots
+└── README.md           # Project documentation
 ```
 
-## 7. How to Run Locally
+## 7. Application Screenshots
+
+### Desktop Dashboard (Light Mode)
+![Pennywise Light Mode Dashboard](assets/screenshots/dashboard-light.png)
+
+### Desktop Dashboard (Dark Mode)
+![Pennywise Dark Mode Dashboard](assets/screenshots/dashboard-dark.png)
+
+### Add Transaction Modal
+![Pennywise Add Transaction Modal](assets/screenshots/add-transaction-modal.png)
+
+## 8. How to Run Locally
 
 1. Clone or download this repository.
 2. Open `index.html` directly in any modern web browser (Chrome, Edge, Firefox, Safari).
