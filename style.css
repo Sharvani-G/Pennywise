@@ -246,6 +246,13 @@ button, input, select {
   display: none;
 }
 
+@media (min-width: 769px) {
+  .mobile-menu-btn,
+  .mobile-nav {
+    display: none !important;
+  }
+}
+
 .mobile-nav {
   display: none;
   flex-direction: column;
