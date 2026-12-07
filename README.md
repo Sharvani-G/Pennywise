@@ -83,12 +83,15 @@ guvi-1/
 - **Tablet (768px–960px)**: Stacked summary and analytics grids.
 - **Mobile (375px–430px)**: Collapsible mobile navigation menu, compact action buttons, and stacked transaction cards with zero horizontal overflow.
 
-## 11. Deployment (GitHub Pages)
+## 11. Repository & Deployment (GitHub Pages)
 
-1. Push the repository to GitHub.
-2. Go to **Repository Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch** (`main` / `root`).
-4. Save and open the generated `https://<username>.github.io/<repo-name>/` URL.
+- **GitHub Repository**: [https://github.com/Sharvani-G/Pennywise](https://github.com/Sharvani-G/Pennywise)
+- **Live GitHub Pages URL**: [https://sharvani-g.github.io/Pennywise/](https://sharvani-g.github.io/Pennywise/) *(enable in Settings → Pages → `main` / `/ (root)`)*
+
+### How to Deploy
+1. Open the repository on GitHub: **Settings → Pages**.
+2. Under **Build and deployment**, select **Deploy from a branch** (`main` / `/ (root)`).
+3. Save and open the live URL once the deployment completes.
 
 ## 12. AI Assistance Disclosure
 
